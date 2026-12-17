@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Fin{% endblock %}
+
+{% block content %}
+<article class="card">
+  {% if mode == 'empty' %}
+    <h1 class="question">No hay datos</h1>
+    <p class="lead">El área {{ current_area().name }} todavía no tiene tarjetas. Añade filas con su id en
+      <code>data/cards.csv</code>.</p>
+    <div class="actions">
+      <a href="{{ url_for('areas') }}" class="btn primary">Cambiar de área</a>
+    </div>
+  {% elif mode == 'free' %}
+    <h1 class="question">Has repasado {{ reviewed }} tarjeta{{ '' if reviewed == 1 else 's' }}</h1>
+    <p class="lead">El estudio libre no cambia tu calendario ni tu progreso.</p>
+    <div class="actions">
+      <a href="{{ url_for('study') }}" class="btn primary">Volver a Estudiar</a>
+    </div>
+  {% elif mode == 'exam' %}
+    {% if total %}
+      <h1 class="question">Examen terminado: {{ total }} tarjeta{{ '' if total == 1 else 's' }}</h1>
+      <ul class="groups">
+        <li><span class="dot seg-good"></span>Fácil, a «Buen progreso» <strong>{{ easy }}</strong></li>
+        <li><span class="dot seg-medium"></span>Acertadas, a «Medio» <strong>{{ passed }}</strong></li>
+        <li><span class="dot seg-unknown"></span>Falladas, a «No las sé» <strong>{{ failed }}</strong></li>
+      </ul>
+    {% else %}
+      <h1 class="question">No hay tarjetas que examinar</h1>
+      <p class="lead">Todas las tarjetas del área están en «Buen progreso».</p>
+    {% endif %}
+    <div class="actions">
+      <a href="{{ url_for('progress_page') }}" class="btn primary">Ver progreso</a>
+      <a href="{{ url_for('study') }}" class="btn">Volver a Estudiar</a>
+    </div>
+  {% else %}
+    <p class="verdict right">✔ Has terminado por hoy</p>
+    <h1 class="question">Puedes parar</h1>
+    {% if next_due %}
+      <p class="lead">Próximo repaso: <strong>{{ next_due }}</strong>.</p>
+    {% endif %}
+    <div class="actions">
+      <a href="{{ url_for('progress_page') }}" class="btn">Ver progreso</a>
+      <a href="{{ url_for('areas') }}" class="btn">Cambiar de área</a>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

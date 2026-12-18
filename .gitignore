@@ -33,5 +33,8 @@ env/
 .mypy_cache/
 .ruff_cache/
 
+# Downloaded forum archive
+knowledge-base/discuss.ardupilot.org/
+
 # OS
 .DS_Store

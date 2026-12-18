@@ -1,0 +1,18 @@
+[submodule "knowledge-base/ardupilot/ardupilot"]
+	path = knowledge-base/ardupilot/ardupilot
+	url = https://github.com/ArduPilot/ardupilot.git
+[submodule "knowledge-base/ardupilot/ardupilot_wiki"]
+	path = knowledge-base/ardupilot/ardupilot_wiki
+	url = https://github.com/ArduPilot/ardupilot_wiki.git
+[submodule "knowledge-base/ardupilot/MethodicConfigurator"]
+	path = knowledge-base/ardupilot/MethodicConfigurator
+	url = https://github.com/ArduPilot/MethodicConfigurator.git
+[submodule "knowledge-base/ardupilot/ParameterRepository"]
+	path = knowledge-base/ardupilot/ParameterRepository
+	url = https://github.com/ArduPilot/ParameterRepository
+[submodule "knowledge-base/ardupilot/useralerts"]
+	path = knowledge-base/ardupilot/useralerts
+	url = https://github.com/ArduPilot/useralerts
+[submodule "knowledge-base/ardupilot/ardupilot_wiki_copy"]
+	path = knowledge-base/ardupilot/ardupilot_wiki_copy
+	url = https://github.com/ArduPilot/ardupilot_wiki_copy

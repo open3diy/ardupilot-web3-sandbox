@@ -19,7 +19,6 @@ Están organizados por **para lo que sirve**, así que una misma organización p
 - [Ethereum](https://ethereum.org/) - Red pública de contratos inteligentes de referencia en el espacio Web3; su máquina virtual (EVM) se ha convertido en el estándar de facto que otras muchas redes, incluidas algunas permissionadas, terminan replicando.
 - [IPFS (InterPlanetary File System)](https://ipfs.tech/) - Protocolo de Protocol Labs para almacenamiento y direccionamiento de contenido distribuido, sin depender de un servidor único;.
 
-
 ## Estándares Web3
 
 Ofrecen una base sólida técnica de otros caminos ya recorridos que pueden servir de referencia.

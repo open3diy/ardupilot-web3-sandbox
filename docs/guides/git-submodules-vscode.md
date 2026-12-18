@@ -2,27 +2,21 @@
 
 ## 1. Añadir el submodule
 
-Desde la raíz del repositorio:
+Sitúate en la carpeta concreta y clona:
 
 ```bash
-git submodule add <url-del-repo> subrepos/nombre-repo
-```
-
-O, mucho mejor, si quieres elegir la carpeta y que el nombre sea el mismo que se crearía al clonar, sitúate en la carpeta concreta y clona:
-
-```bash
-cd knowledge-base/isbe
+cd knowledge-base/ardupilot
 git submodule add <url-del-repo>
 ```
 
-Esto clona el otro repo dentro de la carpeta indicada (`subrepos/nombre-repo` en el primer caso, `knowledge-base/isbe/nombre-repo` en el segundo) y crea o actualiza el archivo `.gitmodules` con esa información.
+Esto clona el otro repo dentro de la carpeta indicada y crea o actualiza el archivo `.gitmodules` con esa información.
 
 ## 2. Confirmar el cambio en tu repo principal
 
 Desde la raíz del repositorio:
 
 ```bash
-git add .gitmodules knowledge-base/isbe/nombre-repo
+git add .gitmodules knowledge-base/ardupilot/nombre-repo
 git commit -m "chore: add nombre-repo submodule"
 git push
 ```
@@ -37,11 +31,9 @@ Para evitarlo, añade la carpeta del submodule a `files.watcherExclude` en `.vsc
 
 ```json
 "files.watcherExclude": {
-  "knowledge-base/isbe/nombre-repo/**": true
+  "knowledge-base/ardupilot/*/**": true
 }
 ```
-
-Si la carpeta que lo contiene ya está excluida con un patrón como `knowledge-base/isbe/*/**`, el submodule nuevo queda cubierto y no hace falta añadir nada. Ese patrón excluye todas las subcarpetas, pero sigue vigilando los ficheros que están sueltos en `knowledge-base/isbe`.
 
 Después, recarga la ventana con el comando "Developer: Reload Window" para que VSCode aplique el cambio.
 
